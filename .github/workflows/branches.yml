@@ -1,0 +1,19 @@
+# Deletes session branches once main contains them completely, after every upload to main and every night. No AI.
+name: Branches
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: branches
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: esteemworks/.github/actions/branches@main
